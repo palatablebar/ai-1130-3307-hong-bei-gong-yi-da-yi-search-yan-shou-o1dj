@@ -31,7 +31,22 @@ def calculate(request: GradedMetrics) -> dict:
             continue
         if trial["ndcg"] > champion["ndcg"] and trial["judged"] < champion["judged"]:
             disagreements.append(query)
-    return {"query_scores": scorecards, "manual_grade_needed": disagreements}
+    pending = {}
+    for q in sorted(frozen_grades):
+        truth = frozen_grades[q]
+        for lane in ("baseline", "candidate"):
+            for doc in aligned_runs[lane][q]["ranking"]:
+                if doc not in truth:
+                    pending.setdefault((q, doc), set()).add(lane)
+    pending_reviews = [
+        {"q": q, "doc": doc, "lanes": sorted(lanes)}
+        for (q, doc), lanes in sorted(pending.items())
+    ]
+    return {
+        "query_scores": scorecards,
+        "manual_grade_needed": disagreements,
+        "pending_reviews": pending_reviews,
+    }
 
 
 def review(request: GradedMetrics, output: dict) -> dict:
@@ -53,5 +68,9 @@ def review(request: GradedMetrics, output: dict) -> dict:
             for result in output["query_scores"].values()
         ),
         "measured_graded_queries": len(output["query_scores"]),
+        "pending_review_pairs": len(output["pending_reviews"]),
+        "shared_pending_pairs": sum(
+            len(row["lanes"]) > 1 for row in output["pending_reviews"]
+        ),
     }
     return result

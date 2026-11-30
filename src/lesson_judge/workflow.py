@@ -27,6 +27,7 @@ CASE_FIELDS = frozenset(
         "minimum_coverage",
         "minimum_gain",
         "reference",
+        "review_quota",
         "top_k",
     ]
 )

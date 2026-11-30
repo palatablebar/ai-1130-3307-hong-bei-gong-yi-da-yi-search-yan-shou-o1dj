@@ -44,6 +44,29 @@ def test_zero_positive_query_is_excluded_from_the_gain_average(inputs):
     assert value_at(payload, "query_scores.salt.baseline.ndcg") == None
 
 
+def test_unjudged_pairs_are_listed_once_per_question_answer(inputs):
+    payload = execute(inputs)
+    assert value_at(payload, "pending_reviews") == [
+        {"q": "sugar", "doc": "D", "lanes": ["candidate"]},
+        {"q": "sugar", "doc": "X", "lanes": ["baseline"]},
+    ]
+
+
+def test_same_answer_in_both_rankings_shares_one_pending_review(inputs):
+    inputs["aligned_runs"]["candidate"]["sugar"] = {"ranking": ["X", "C"], "dupes": 0}
+    payload = execute(inputs)
+    assert value_at(payload, "pending_reviews") == [
+        {"q": "sugar", "doc": "X", "lanes": ["baseline", "candidate"]}
+    ]
+
+
+def test_judged_documents_never_enter_the_pending_review_list(inputs):
+    inputs["frozen_grades"]["sugar"]["X"] = 1
+    inputs["frozen_grades"]["sugar"]["D"] = 3
+    payload = execute(inputs)
+    assert value_at(payload, "pending_reviews") == []
+
+
 def test_receipt_covers_only_relevant_fields(inputs):
     first = inspect(inputs)
     unrelated = {**inputs, "unused_field_from_other_stage": [8, 3, 1]}

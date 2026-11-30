@@ -58,5 +58,6 @@
   "top_k": 2,
   "minimum_coverage": 1,
   "minimum_gain": 0.05,
-  "max_slice_loss": 0.04
+  "max_slice_loss": 0.04,
+  "review_quota": 1
 }

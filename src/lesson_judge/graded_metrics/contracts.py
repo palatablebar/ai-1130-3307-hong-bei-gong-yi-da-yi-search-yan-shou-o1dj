@@ -16,7 +16,7 @@ from pydantic import (
 from typing_extensions import NotRequired, TypedDict
 
 
-POLICY = "计算分级 NDCG 与标注覆盖，无正例查询单计而不计入均值。"
+POLICY = "计算分级 NDCG 与标注覆盖，无正例查询单计而不计入均值；同题同答的未判分文档共用一条待补记录。"
 STAGE = "graded_metrics"
 
 
