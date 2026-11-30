@@ -1,0 +1,62 @@
+{
+  "judgments": [
+    {
+      "q": "crumb",
+      "doc": "A",
+      "grade": 3,
+      "at": 1,
+      "slice": "bread"
+    },
+    {
+      "q": "crumb",
+      "doc": "B",
+      "grade": 1,
+      "at": 2,
+      "slice": "bread"
+    },
+    {
+      "q": "sugar",
+      "doc": "C",
+      "grade": 2,
+      "at": 2,
+      "slice": "pastry"
+    },
+    {
+      "q": "sugar",
+      "doc": "D",
+      "grade": 3,
+      "at": 20,
+      "slice": "pastry"
+    },
+    {
+      "q": "salt",
+      "doc": "G",
+      "grade": 0,
+      "at": 2,
+      "slice": "bread"
+    }
+  ],
+  "freeze": 12,
+  "reference": {
+    "crumb": [
+      "B",
+      "A"
+    ],
+    "sugar": [
+      "X",
+      "C"
+    ]
+  },
+  "challenger": {
+    "crumb": [
+      "B"
+    ],
+    "sugar": [
+      "D"
+    ]
+  },
+  "top_k": 2,
+  "minimum_coverage": 1,
+  "minimum_gain": 0.05,
+  "max_slice_loss": 0.04
+}
